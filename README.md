@@ -2,12 +2,6 @@
 
 A mobile-first web app for Greater Toronto Area (GTA) realtors to pick the best weather windows for property showings and open houses over the next 7 days, and track team bookings when forecasts change.
 
-- **Author:** `[Your Name]` (`[your.email@example.com]`)
-- **Live URL:** `[https://your-app.vercel.app]`
-- **GitHub:** `[https://github.com/your-username/showing-day-planner]`
-- **Video Walkthrough:** `[https://your-video-link]`
-
----
 
 ## Local Setup & Commands
 
