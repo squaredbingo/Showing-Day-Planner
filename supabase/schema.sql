@@ -39,10 +39,17 @@ CREATE INDEX IF NOT EXISTS saved_showings_date_hour_idx
 -- Security: Row Level Security (RLS) with NO anonymous access
 -- ============================================================================
 -- Enabling RLS without adding any policies for `anon` or `authenticated`
--- ensures that nobody can read or modify these tables directly from the
--- browser using Supabase's public URL / anon key.
+-- (and revoking table privileges from them) ensures that nobody can read or
+-- modify these tables directly from the browser using Supabase's public key.
 --
 -- All reads and writes go exclusively through our Next.js server code using
 -- the `service_role` key (which bypasses RLS and is never exposed to clients).
 ALTER TABLE public.weather_cache ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.saved_showings ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE public.weather_cache FROM anon, authenticated;
+REVOKE ALL ON TABLE public.saved_showings FROM anon, authenticated;
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON TABLE public.weather_cache TO service_role;
+GRANT ALL PRIVILEGES ON TABLE public.saved_showings TO service_role;
